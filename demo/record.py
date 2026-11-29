@@ -58,9 +58,20 @@ def run_claude(prompt: str, cfg: Path, t0: float, run: int, events: list) -> Non
             for b in ev.get("message", {}).get("content", []):
                 if b.get("type") == "tool_use":
                     events.append({"t": t, "run": run, "kind": "tool", "name": b["name"].split("__")[-1],
-                                   "mode": (b.get("input") or {}).get("mode", "dry_run")})
+                                   "mode": (b.get("input") or {}).get("mode", "dry_run"),
+                                   "input": b.get("input") or {}})
                 elif b.get("type") == "text" and b.get("text", "").strip():
                     events.append({"t": t, "run": run, "kind": "text", "text": b["text"].strip()})
+        elif ev.get("type") == "user":
+            # What each tool call returned (text parts only; frames from `look` are skipped).
+            for b in ev.get("message", {}).get("content", []):
+                if isinstance(b, dict) and b.get("type") == "tool_result":
+                    parts = b.get("content")
+                    text = parts if isinstance(parts, str) else " ".join(
+                        p.get("text", "") for p in (parts or []) if isinstance(p, dict) and p.get("type") == "text")
+                    images = 0 if isinstance(parts, str) else sum(
+                        1 for p in (parts or []) if isinstance(p, dict) and p.get("type") == "image")
+                    events.append({"t": t, "run": run, "kind": "result", "text": text[:3000], "images": images})
         elif ev.get("type") == "result":
             events.append({"t": t, "run": run, "kind": "done", "cost": ev.get("total_cost_usd")})
         (OUT / "events.json").write_text(json.dumps(events, indent=1))

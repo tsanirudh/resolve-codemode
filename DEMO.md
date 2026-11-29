@@ -1,6 +1,6 @@
 # Demo video
 
-The 34-second demo (someone types "Make my whole road trip black and white", then "Undo that"; Resolve's viewer on the left, what Claude does in plain words on the right) is made by two scripts:
+The 34-second demo (someone types "Make my whole road trip black and white", then "Undo that"; Resolve's viewer on the left, the Claude transcript with every tool call and the Lua it wrote on the right) is made by two scripts:
 
 ```bash
 .venv/bin/pip install pillow
