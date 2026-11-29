@@ -1,0 +1,3100 @@
+{
+ "resolve_version": "21.2.0 Free (probed live)",
+ "entries": [
+  {
+   "class": "Folder",
+   "method": "AnalyzeForIntellisearch",
+   "docs": [
+    "- `AnalyzeForIntellisearch(identifyFaces, isBetterMode=False)` requires AI IntelliSearch - Faster.",
+    "- `AnalyzeForIntellisearch(identifyFaces, isBetterMode=True)` requires AI IntelliSearch - Better.",
+    "- AnalyzeForIntellisearch(identifyFaces, isBetterMode) for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "AnalyzeForSlate",
+   "docs": [
+    "- `AnalyzeForSlate(markerColor)` requires AI IntelliSearch - Faster.",
+    "This section covers the supported settings for the method `AnalyzeForSlate(markerColor)`",
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport.",
+    "- New Marker color enumerated type - currently used only in AnalyzeForSlate APIs."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "ClearAudioClassification",
+   "docs": [
+    "- PerformAudioClassification and ClearAudioClassification for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "ClearTranscription",
+   "docs": [
+    "- `segments` must not be empty. Use `ClearTranscription()` to remove a transcription instead."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "Export",
+   "docs": [
+    "This section covers the parameters for the argument `Export(fileName, exportType, exportSubtype)`.",
+    "- Export thumbnails - Timeline.ExportThumbnails, TimelineItem.ExportThumbnails, MediaPoolItem.ExportThumbnails, PhotoAlbum.ExportThumbnails([frames], {exportThumbnailsOptions}) renders images as a labelled grid to file or to encoded string.",
+    "- Export frame - exportFrameOptions parameters for a normalized region of interest (roiX, roiY, roiWidth, roiHeight), maxDimension and JPEG quality.",
+    "- Photo Album render APIs for supported still types - Deliver: PhotoRenderSettings, Quick Export: PhotoQuickExportRenderSettings."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetClipList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetClips",
+   "docs": [
+    "GetClips()                                      --> {clips...}         # Returns a dict of clips (items) within the folder."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetIsFolderStale",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetName",
+   "docs": [
+    "- TimelineItem.GetName not returning subtitle text content."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetParentFolder",
+   "docs": [
+    "- Folder hierarchy - MediaPoolItem.GetParentFolder, Folder.GetParentFolder."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetSubFolderList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetSubFolders",
+   "docs": [
+    "GetSubFolders(folderPath)                       --> {paths...}         # Returns a dict of folder paths in the given absolute folder path.",
+    "GetSubFolders()                                 --> {folders...}       # Returns a dict of subfolders in the folder."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "PerformAudioClassification",
+   "docs": [
+    "- PerformAudioClassification and ClearAudioClassification for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "RemoveMotionBlur",
+   "docs": [
+    "- RemoveMotionBlur({deblurOption}) for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "Folder",
+   "method": "TranscribeAudio",
+   "docs": [
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport.",
+    "- Optional useSpeakerDetection argument for Folder.TranscribeAudio and MediaPoolItem.TranscribeAudio."
+   ],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "CreateGalleryPowerGradeAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "CreateGalleryStillAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "GetAlbumName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "GetCurrentStillAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "GetGalleryPowerGradeAlbums",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "GetGalleryStillAlbums",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "SetAlbumName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Gallery",
+   "method": "SetCurrentStillAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "DeleteStills",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "ExportStills",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "GetLabel",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "GetStills",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "ImportStills",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "GalleryStillAlbum",
+   "method": "SetLabel",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "ApplyArriCdlLut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "ApplyGradeFromDRX",
+   "docs": [
+    "This section covers additional notes for the function `Graph.ApplyGradeFromDRX(path, gradeMode)`.",
+    "refers to a valid graph, and calls on it return None with an error message (except `ApplyGradeFromDRX()`, which",
+    "- Graph.ApplyGradeFromDRX - optional applyType for all, color only or sizing only.",
+    "- ApplyGradeFromDRX parameter for copying specific or all node layers."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetLUT",
+   "docs": [
+    "GetLUT(nodeIndex)                               --> String             # Gets relative LUT path based on the node index provided, 1 <= nodeIndex <= total number of nodes."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetNodeCacheMode",
+   "docs": [
+    "This section covers additional notes for the functions `Graph.GetNodeCacheMode(nodeIndex)` and",
+    "`Graph.GetNodeCacheMode(nodeIndex)` corresponds to those constants."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetNodeColor",
+   "docs": [
+    "- Node APIs - Graph.SetNodeLabel, GetNodeColor, SetNodeColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetNodeEnabled",
+   "docs": [
+    "- Grade inspection - TimelineItem.GetCDL, PhotoAlbumItem.GetCDL, Graph.GetNodeEnabled."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetNodeLabel",
+   "docs": [
+    "GetNodeLabel(nodeIndex)                         --> string             # Returns the label of the node at nodeIndex."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetNumNodes",
+   "docs": [
+    "GetNumNodes()                                   --> int                # Returns the number of nodes in the current graph for the timeline item"
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "GetToolsInNode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "ResetAllGrades",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "SetLUT",
+   "docs": [
+    "- From v16.2 onwards, the `nodeIndex` parameters accepted by `SetLUT()` and `SetCDL()` are 1-based instead of 0-based,",
+    "SetLUT(nodeIndex, lutPath)                      --> Bool               # Sets LUT on the node mapping the node index provided, 1 <= nodeIndex <= total number of nodes."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "SetNodeCacheMode",
+   "docs": [
+    "`Graph.SetNodeCacheMode(nodeIndex, cache_value)`."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "SetNodeColor",
+   "docs": [
+    "- Node APIs - Graph.SetNodeLabel, GetNodeColor, SetNodeColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "SetNodeEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Graph",
+   "method": "SetNodeLabel",
+   "docs": [
+    "- Node APIs - Graph.SetNodeLabel, GetNodeColor, SetNodeColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "AddSubFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "AppendToTimeline",
+   "docs": [
+    "AppendToTimeline(clip1, clip2, ...)             --> [TimelineItem]     # Appends specified MediaPoolItem objects in the current timeline. Returns the list of appended timelineItems.",
+    "AppendToTimeline([clips])                       --> [TimelineItem]     # Appends specified MediaPoolItem objects in the current timeline. Returns the list of appended timelineItems.",
+    "Use `AppendToTimeline([AppendClipInfo, ...])` instead, where AppendClipInfo is a dict of `\"mediaPoolItem\"`,",
+    "For simple appends: `AppendToTimeline([{\"mediaPoolItem\": c} for c in clips])`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "AutoSyncAudio",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "CreateEmptyTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "CreateMulticamClip",
+   "docs": [
+    "- Multicam APIs - MediaPool.CreateMulticamClip, TimelineItem.FlattenMulticam, PerformMulticamSmartSwitch, Timeline.AutoAlignClips."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "CreateStereoClip",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "CreateTimelineFromClips",
+   "docs": [
+    "CreateTimelineFromClips(name, clip1, clip2,...) --> Timeline           # Creates new timeline with specified name, and appends the specified MediaPoolItem objects.",
+    "CreateTimelineFromClips(name, [clips])          --> Timeline           # Creates new timeline with specified name, and appends the specified MediaPoolItem objects.",
+    "Use `CreateTimelineFromClips(name, [{clipInfo}])` instead, where each clipInfo is a dict of `\"mediaPoolItem\"`,",
+    "For simple creation: `CreateTimelineFromClips(name, [{\"mediaPoolItem\": c} for c in clips])`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "DeleteClipMattes",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "DeleteClips",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "DeleteFolders",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "DeleteTimelines",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "ExportMetadata",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetClipMatteList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetCurrentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetRootFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetSelectedClips",
+   "docs": [
+    "- Timeline.GetSelectedClips"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetTimelineMatteList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "ImportFolderFromFile",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "ImportMedia",
+   "docs": [
+    "ImportMedia([items...])                         --> [MediaPoolItems]   # Imports specified file/folder paths into current Media Pool folder. Input is an array of file/folder paths. Returns a list of the MediaPoolItems created.",
+    "Use `ImportMedia([{clipInfo}])` instead, where each clipInfo is a dict of `\"FilePath\"` (string), `\"StartIndex\"` (int),",
+    "`\"EndIndex\"` (int). For simple imports: `ImportMedia([{\"FilePath\": p} for p in paths])`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "ImportTimelineFromFile",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "MoveClips",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "MoveFolders",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "RefreshFolders",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "RelinkClips",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "SetCurrentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "SetSelectedClip",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPool",
+   "method": "UnlinkClips",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "AddFlag",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "AddMarker",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "AnalyzeForIntellisearch",
+   "docs": [
+    "- `AnalyzeForIntellisearch(identifyFaces, isBetterMode=False)` requires AI IntelliSearch - Faster.",
+    "- `AnalyzeForIntellisearch(identifyFaces, isBetterMode=True)` requires AI IntelliSearch - Better.",
+    "- AnalyzeForIntellisearch(identifyFaces, isBetterMode) for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "AnalyzeForSlate",
+   "docs": [
+    "- `AnalyzeForSlate(markerColor)` requires AI IntelliSearch - Faster.",
+    "This section covers the supported settings for the method `AnalyzeForSlate(markerColor)`",
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport.",
+    "- New Marker color enumerated type - currently used only in AnalyzeForSlate APIs."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ClearAudioClassification",
+   "docs": [
+    "- PerformAudioClassification and ClearAudioClassification for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ClearClipColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ClearFlags",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ClearMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ClearTranscription",
+   "docs": [
+    "- `segments` must not be empty. Use `ClearTranscription()` to remove a transcription instead."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "DeleteMarkerAtFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "DeleteMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "DeleteMarkersByColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ExportFrame",
+   "docs": [
+    "- Export frame - Timeline.ExportFrame, TimelineItem.ExportFrame, MediaPoolItem.ExportFrame({exportFrameOptions}) to file or encoded string."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ExportThumbnails",
+   "docs": [
+    "- Export thumbnails - Timeline.ExportThumbnails, TimelineItem.ExportThumbnails, MediaPoolItem.ExportThumbnails, PhotoAlbum.ExportThumbnails([frames], {exportThumbnailsOptions}) renders images as a labelled grid to file or to encoded string."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetAudioMapping",
+   "docs": [
+    "This section covers `mpItem.GetAudioMapping()`/`SetAudioMapping()` and",
+    "`mpItem.GetAudioMapping()` returns a string of the form:"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetClipColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetClipProperty",
+   "docs": [
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "Similarly, `MediaPoolItem.GetClipProperty()` can be called to get all clip properties.",
+    "- `x = MediaPoolItem.GetClipProperty('Super Scale')` and `MediaPoolItem.SetClipProperty('Super Scale', x)`",
+    "GetClipProperty(propertyName)                   --> string             # Returns the property value for the key 'propertyName'."
+   ],
+   "note": "Values come back as strings, e.g. 'FPS', 'Frames', 'File Path', 'Duration'."
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetFlagList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetFlags",
+   "docs": [
+    "GetFlags()                                      --> {colors...}        # Returns a dict of flag colors assigned to the item.",
+    "GetFlags()                                      --> {colors...}        # Returns a dict of flag colors assigned to the item."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMarkers",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMediaId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetMetadata",
+   "docs": [
+    "GetMetadata(metadataType)                       --> string             # Returns the metadata value for the key 'metadataType'.",
+    "Use `GetMetadata()` instead, which returns a dict of all set metadata properties, and index into the result."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetName",
+   "docs": [
+    "- TimelineItem.GetName not returning subtitle text content."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetParentFolder",
+   "docs": [
+    "- Folder hierarchy - MediaPoolItem.GetParentFolder, Folder.GetParentFolder."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetThirdPartyMetadata",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetTranscription",
+   "docs": [
+    "as returned by `MediaPoolItem.GetTranscription()`. Note the following:",
+    "- For a timeline the transcription is set 'as nested clip', matching `GetTranscription(True)`. The timeline",
+    "- Media Transcription - MediaPoolItem.GetTranscription."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "LinkFullResolutionMedia",
+   "docs": [
+    "- MediaPoolItem.LinkFullResolutionMedia(fullResMediaPath)"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "LinkProxyMedia",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "MonitorGrowingFile",
+   "docs": [
+    "- MediaPoolItem.MonitorGrowingFile"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "PerformAudioClassification",
+   "docs": [
+    "- PerformAudioClassification and ClearAudioClassification for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "RemoveMotionBlur",
+   "docs": [
+    "- RemoveMotionBlur({deblurOption}) for Folder and MediaPoolItem."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ReplaceClip",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "ReplaceClipPreserveSubClip",
+   "docs": [
+    "- MediaPoolItem.ReplaceClipPreserveSubClip(filePath)"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetAudioMapping",
+   "docs": [
+    "This section covers `mpItem.GetAudioMapping()`/`SetAudioMapping()` and",
+    "`SetAudioMapping(audioMapping)` and `SetSourceAudioChannelMapping(audioMapping)` accept audioMapping as a JSON-formatted",
+    "- `SetAudioMapping()` can redefine the media's audio track structure by passing a different number of tracks than",
+    "- Set Audio Mappings - MediaPoolItem.SetAudioMapping, TimelineItem.SetSourceAudioChannelMapping."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetClipColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetClipProperty",
+   "docs": [
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "or `MediaPoolItem.SetClipProperty()` with the appropriate property key and a valid value. When setting parameters, please",
+    "- `x = MediaPoolItem.GetClipProperty('Super Scale')` and `MediaPoolItem.SetClipProperty('Super Scale', x)`",
+    "- for '2x Enhanced' --> `MediaPoolItem.SetClipProperty('Super Scale', 2, sharpnessValue, noiseReductionValue)`, where"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetMetadata",
+   "docs": [
+    "SetMetadata(metadataType, metadataValue)        --> Bool               # Sets the given metadata to metadataValue (string). Returns True if successful.",
+    "Use `SetMetadata({metadata})` instead. For single keys: `SetMetadata({\"Scene\": \"42\"})`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetName",
+   "docs": [
+    "- TimelineItem and MediaPoolItem support for SetName."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetThirdPartyMetadata",
+   "docs": [
+    "SetThirdPartyMetadata(metadataType, metadataValue) --> Bool            # Sets/Add the given third party metadata to metadataValue (string). Returns True if successful.",
+    "Use `SetThirdPartyMetadata({metadata})` instead. For single keys: `SetThirdPartyMetadata({\"key\": \"value\"})`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "SetTranscription",
+   "docs": [
+    "`MediaPoolItem.SetTranscription({transcription})` replaces the item's transcription with the given `Transcription` dict,",
+    "- Media Transcription - MediaPoolItem.SetTranscription({transcription})."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "TranscribeAudio",
+   "docs": [
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport.",
+    "- Optional useSpeakerDetection argument for Folder.TranscribeAudio and MediaPoolItem.TranscribeAudio."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "UnlinkProxyMedia",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaPoolItem",
+   "method": "UpdateMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "AddClipMattesToMediaPool",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "AddItemListToMediaPool",
+   "docs": [
+    "AddItemListToMediaPool(item1, item2, ...)       --> [clips...]         # Adds specified file/folder paths from Media Storage into current Media Pool folder. Returns a list of the MediaPoolItems created.",
+    "AddItemListToMediaPool([items...])              --> [clips...]         # Adds specified file/folder paths from Media Storage into current Media Pool folder. Returns a list of the MediaPoolItems created.",
+    "Use `AddItemListToMediaPool([MediaStorageItemInfo, ...])` instead, where MediaStorageItemInfo is a dict of `\"media\"` (string),",
+    "`\"startFrame\"` (int), `\"endFrame\"` (int). For simple paths: `AddItemListToMediaPool([{\"media\": p} for p in paths])`"
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "AddItemsToMediaPool",
+   "docs": [
+    "AddItemsToMediaPool(item1, item2, ...)          --> {clips...}         # Adds specified file/folder paths from Media Storage into current Media Pool folder. Input is one or more file/folder paths. Returns a dict of the MediaPoolItems created.",
+    "AddItemsToMediaPool([items...])                 --> {clips...}         # Adds specified file/folder paths from Media Storage into current Media Pool folder. Input is an array of file/folder paths. Returns a dict of the MediaPoolItems created."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "AddTimelineMattesToMediaPool",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetFileList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetFiles",
+   "docs": [
+    "GetFiles(folderPath)                            --> {paths...}         # Returns a dict of media and file listings in the given absolute folder path. Note that media listings may be logically consolidated entries."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetMountedVolumeList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetMountedVolumes",
+   "docs": [
+    "GetMountedVolumes()                             --> {paths...}         # Returns a dict of folder paths corresponding to mounted volumes displayed in Resolve's Media Storage."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetSubFolderList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "GetSubFolders",
+   "docs": [
+    "GetSubFolders(folderPath)                       --> {paths...}         # Returns a dict of folder paths in the given absolute folder path.",
+    "GetSubFolders()                                 --> {folders...}       # Returns a dict of subfolders in the folder."
+   ],
+   "note": null
+  },
+  {
+   "class": "MediaStorage",
+   "method": "RevealInStorage",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "AddColorGroup",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "AddRenderJob",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "ApplyFairlightPresetToCurrentTimeline",
+   "docs": [
+    "- Project.ApplyFairlightPresetToCurrentTimeline(preset_name)"
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "DeleteAllRenderJobs",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "DeleteColorGroup",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "DeleteRenderJob",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "DeleteRenderPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "ExportCurrentFrameAsStill",
+   "docs": [],
+   "note": "Fails on 21.2 Free (returns false on every page). Use Timeline:ExportFrame instead."
+  },
+  {
+   "class": "Project",
+   "method": "GenerateSpeech",
+   "docs": [
+    "- `GenerateSpeech({speechGenerationSettings}, timecode)` requires AI Speech Generator.",
+    "- GenerateSpeech API character limit issue.",
+    "- Project.GenerateSpeech({speechGenerationSettings}, timecode)"
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetAudioRenderCodecs",
+   "docs": [
+    "- Audio Render APIs - Project.GetAudioRenderCodecs, GetAudioRenderFormats."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetAudioRenderFormats",
+   "docs": [
+    "- Audio Render APIs - Project.GetAudioRenderCodecs, GetAudioRenderFormats."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetColorGroupsList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetCurrentPhotoAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetCurrentRenderFormatAndCodec",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetCurrentRenderMode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetCurrentTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetGallery",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetMediaPool",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetName",
+   "docs": [
+    "- TimelineItem.GetName not returning subtitle text content."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetPhotoAlbumByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetPhotoAlbumCount",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetPresetList",
+   "docs": [
+    "GetPresetList()                                 --> [presets...]       # Returns a list of presets and their information."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetPresets",
+   "docs": [
+    "GetPresets()                                    --> {presets...}       # Returns a dict of presets and their information."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetQuickExportRenderPresets",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderCodecs",
+   "docs": [
+    "- GetRenderCodecs(renderFormat) missing some valid codecs."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderFormats",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderJobList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderJobStatus",
+   "docs": [
+    "GetRenderJobStatus(idx)                         --> {status info}      # Please use unique job ids (string) instead of indices."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderJobs",
+   "docs": [
+    "GetRenderJobs()                                 --> {render jobs...}   # Returns a dict of render jobs and their information."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderPresetList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderPresets",
+   "docs": [
+    "GetRenderPresets()                              --> {presets...}       # Returns a dict of render presets and their information."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetRenderResolutions",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetSetting",
+   "docs": [
+    "Project.GetSetting(settingName)                 --> string             # Returns value of project setting (indicated by settingName, string).",
+    "Project.GetSetting()                            --> {settings}         # Returns a dict of all project settings.",
+    "Timeline.GetSetting(settingName)                --> string             # Returns value of timeline setting (indicated by settingName, string).",
+    "Timeline.GetSetting()                           --> {settings}         # Returns a dict of all timeline settings."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetSettings",
+   "docs": [
+    "This section covers additional notes for the functions `Project.GetSettings()`, `Project.SetSettings()`,",
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "Invoke `Project.GetSettings()` or `Timeline.GetSettings()` to get a snapshot of all settings (keys and values).",
+    "Note that `Timeline.GetSettings()` returns the project settings when the timeline setting `\"useCustomSettings\"` is `'0'`."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetTimelineByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetTimelineCount",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "InsertAudioToCurrentTrackAtPlayhead",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "IsRenderingInProgress",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "LoadBurnInPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "LoadRenderPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "RefreshLUTList",
+   "docs": [
+    "# The operation is successful for valid lut paths that Resolve has already discovered (see Project.RefreshLUTList)."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "RenderWithQuickExport",
+   "docs": [
+    "- issues with Project.RenderWithQuickExport and ProjectManager.ArchiveProject.",
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SaveAsNewRenderPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetCurrentPhotoAlbum",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetCurrentRenderFormatAndCodec",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetCurrentRenderMode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetCurrentTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetName",
+   "docs": [
+    "- TimelineItem and MediaPoolItem support for SetName."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetPreset",
+   "docs": [
+    "SetPreset(presetName)                           --> Bool               # Sets preset by given presetName (string) into project."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetRenderSettings",
+   "docs": [
+    "- Project.SetRenderSettings - options for handles, full extents and data burn."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetSetting",
+   "docs": [
+    "`Project.SetSetting()` as `Project.SetSetting('superScale', 2, sharpnessValue, noiseReductionValue)`, where sharpnessValue",
+    "Project.SetSetting(settingName, settingValue)   --> Bool               # Sets the project setting (indicated by settingName, string) to the value (settingValue, string).",
+    "Timeline.SetSetting(settingName, settingValue)  --> Bool               # Sets the timeline setting (indicated by settingName, string) to the value (settingValue, string).",
+    "Note that the 4-argument form `SetSetting('superScale', 2, sharpnessValue, noiseReductionValue)` used to select the Super"
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "SetSettings",
+   "docs": [
+    "This section covers additional notes for the functions `Project.GetSettings()`, `Project.SetSettings()`,",
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "Invoke `Project.SetSettings()` or `Timeline.SetSettings()` with a dict of the setting keys to change and their valid values,",
+    "Use `SetSettings({settings})` instead. For single keys: `SetSettings({\"timelineFrameRate\": \"24\"})`."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "StartRendering",
+   "docs": [
+    "StartRendering(index1, index2, ...)             --> Bool               # Please use unique job ids (string) instead of indices.",
+    "StartRendering([idxs...])                       --> Bool               # Please use unique job ids (string) instead of indices."
+   ],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "StopRendering",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Project",
+   "method": "UpdateRenderPreset",
+   "docs": [
+    "- Render Presets - Project.UpdateRenderPreset, SetQuickExportEnabledForRenderPreset."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "ArchiveProject",
+   "docs": [
+    "- issues with Project.RenderWithQuickExport and ProjectManager.ArchiveProject."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "CloseProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "CreateCloudProject",
+   "docs": [
+    "All four cloud functions (`CreateCloudProject`, `LoadCloudProject`, `ImportCloudProject`, `RestoreCloudProject`) require",
+    "`projectMediaPath` to be defined. `LoadCloudProject` and `CreateCloudProject` additionally require `projectName`."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "CreateFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "CreateProject",
+   "docs": [
+    "projectManager.CreateProject(\"Hello World\")",
+    "- ProjectManager.CreateProject supports optional mediaLocationPath parameter."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "DeleteFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "DeleteProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "ExportProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetCurrentDatabase",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetCurrentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetCurrentProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetDatabaseList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetFolderListInCurrentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetFoldersInCurrentFolder",
+   "docs": [
+    "GetFoldersInCurrentFolder()                     --> {folder names...}  # Returns a dict of folder names in current folder."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetProjectListInCurrentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GetProjectsInCurrentFolder",
+   "docs": [
+    "GetProjectsInCurrentFolder()                    --> {project names...} # Returns a dict of project names in current folder."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GotoParentFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "GotoRootFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "ImportCloudProject",
+   "docs": [
+    "All four cloud functions (`CreateCloudProject`, `LoadCloudProject`, `ImportCloudProject`, `RestoreCloudProject`) require"
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "ImportProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "LoadCloudProject",
+   "docs": [
+    "All four cloud functions (`CreateCloudProject`, `LoadCloudProject`, `ImportCloudProject`, `RestoreCloudProject`) require",
+    "`projectMediaPath` to be defined. `LoadCloudProject` and `CreateCloudProject` additionally require `projectName`.",
+    "Note that `LoadCloudProject` only honours the following keys: `projectName`, `projectMediaPath` and `syncMode`."
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "LoadProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "OpenFolder",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "RestoreCloudProject",
+   "docs": [
+    "All four cloud functions (`CreateCloudProject`, `LoadCloudProject`, `ImportCloudProject`, `RestoreCloudProject`) require"
+   ],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "RestoreProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "SaveProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "ProjectManager",
+   "method": "SetCurrentDatabase",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "DeleteKeyboardPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "DeleteLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "EncryptDCTL",
+   "docs": [
+    "- DCTL development - resolve.ValidateDCTL, EncryptDCTL."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ExportBurnInPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ExportKeyboardPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ExportLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ExportRenderPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "Fusion",
+   "docs": [
+    "- **Composition Logic**: Fusion tools can be configured to execute in-tool scripts at Frame Render, Start Render and End",
+    "to be available in the Fusion page or under folders for individual pages (Edit, Color or Deliver). Scripts under Deliver",
+    "- All users: `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts`",
+    "- Specific user: `/Users/<UserName>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts`"
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetCurrentKeyboardPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetCurrentPage",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetCurrentProject",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetCurrentTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetEffectsList",
+   "docs": [
+    "- Clip Effect Actions - resolve.GetEffectsList(video/photo/audio), TimelineItem.AddEffect, DeleteEffects, GetEffects."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetExtrasPackages",
+   "docs": [
+    "Scripts can also manage these packages directly. `Resolve.GetExtrasPackages()` lists available packages.",
+    "- Extras Download Manager APIs - resolve.GetExtrasPackages, InstallExtrasPackage, UninstallExtrasPackage."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetFairlightPresets",
+   "docs": [
+    "- Resolve.GetFairlightPresets"
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetGallery",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetKeyboardPresetList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetKeyframeMode",
+   "docs": [
+    "This section covers additional notes for the functions `Resolve.GetKeyframeMode()` and",
+    "`Resolve.GetKeyframeMode()` corresponds to those constants.",
+    "- Resolve.GetKeyframeMode and SetKeyframeMode now work from any page."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetMediaPool",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetMediaStorage",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetProductName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetProjectManager",
+   "docs": [
+    "projectManager = resolve.GetProjectManager()"
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetVersion",
+   "docs": [
+    "if 'resolve' not in globals() or not hasattr(resolve, 'GetVersion'):"
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "GetVersionString",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ImportBurnInPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ImportKeyboardPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ImportLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ImportRenderPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "InstallExtrasPackage",
+   "docs": [
+    "`Resolve.InstallExtrasPackage(name)` queues a download and install along with any dependencies",
+    "- Extras Download Manager APIs - resolve.GetExtrasPackages, InstallExtrasPackage, UninstallExtrasPackage."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "LoadKeyboardPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "LoadLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "OpenPage",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "Quit",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "SaveLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "SetKeyframeMode",
+   "docs": [
+    "`Resolve.SetKeyframeMode(keyframeMode)`.",
+    "- Resolve.GetKeyframeMode and SetKeyframeMode now work from any page."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "UninstallExtrasPackage",
+   "docs": [
+    "the package requires, and `Resolve.UninstallExtrasPackage(name)` queues a removal.",
+    "- Extras Download Manager APIs - resolve.GetExtrasPackages, InstallExtrasPackage, UninstallExtrasPackage."
+   ],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "UpdateLayoutPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Resolve",
+   "method": "ValidateDCTL",
+   "docs": [
+    "- DCTL development - resolve.ValidateDCTL, EncryptDCTL."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "AddMarker",
+   "docs": [],
+   "note": "Signature: tl:AddMarker(frameId, color, name, note, duration, customData). frameId is relative to the timeline start. Returns false if a marker already exists on that frame. Colors: Blue, Cyan, Green, Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream."
+  },
+  {
+   "class": "Timeline",
+   "method": "AddTrack",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "AnalyzeDolbyVision",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "AutoAlignClips",
+   "docs": [
+    "- Multicam APIs - MediaPool.CreateMulticamClip, TimelineItem.FlattenMulticam, PerformMulticamSmartSwitch, Timeline.AutoAlignClips."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "ClearMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "ConvertTimelineToStereo",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "CreateCompoundClip",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "CreateFusionClip",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "CreateSubtitlesFromAudio",
+   "docs": [
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteClips",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteGaps",
+   "docs": [
+    "- Timeline actions - Timeline.DeleteGaps, Get/SetIsEnabled, TimelineItem.RippleDeleteSilence({removeSilenceOptions})."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteMarkerAtFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteMarkersByColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DeleteTrack",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DetectSceneCuts",
+   "docs": [
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "DuplicateTimeline",
+   "docs": [],
+   "note": "tl:DuplicateTimeline(name) returns the copy and makes it current on some versions; set the current timeline explicitly afterwards."
+  },
+  {
+   "class": "Timeline",
+   "method": "Export",
+   "docs": [
+    "This section covers the parameters for the argument `Export(fileName, exportType, exportSubtype)`.",
+    "- Export thumbnails - Timeline.ExportThumbnails, TimelineItem.ExportThumbnails, MediaPoolItem.ExportThumbnails, PhotoAlbum.ExportThumbnails([frames], {exportThumbnailsOptions}) renders images as a labelled grid to file or to encoded string.",
+    "- Export frame - exportFrameOptions parameters for a normalized region of interest (roiX, roiY, roiWidth, roiHeight), maxDimension and JPEG quality.",
+    "- Photo Album render APIs for supported still types - Deliver: PhotoRenderSettings, Quick Export: PhotoQuickExportRenderSettings."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "ExportFrame",
+   "docs": [
+    "- Export frame - Timeline.ExportFrame, TimelineItem.ExportFrame, MediaPoolItem.ExportFrame({exportFrameOptions}) to file or encoded string."
+   ],
+   "note": "Measured on 21.2 Free: tl:ExportFrame(frameOffset, {maxDimension=960}) -> {success=true, data=<base64 JPEG>, width, height}. frameOffset is from the timeline start, positional (not inside the table). Lua cannot write files on Free 21.1.2+, so use the returned data."
+  },
+  {
+   "class": "Timeline",
+   "method": "ExportThumbnails",
+   "docs": [
+    "- Export thumbnails - Timeline.ExportThumbnails, TimelineItem.ExportThumbnails, MediaPoolItem.ExportThumbnails, PhotoAlbum.ExportThumbnails([frames], {exportThumbnailsOptions}) renders images as a labelled grid to file or to encoded string."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetCurrentClipThumbnailImage",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetCurrentTimecode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetCurrentVideoItem",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetEndFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetIsEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetIsTrackEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetIsTrackLocked",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetItemListInTrack",
+   "docs": [],
+   "note": "Returns transitions as items too; skip items where item:GetMediaPoolItem() is nil if you only want clips."
+  },
+  {
+   "class": "Timeline",
+   "method": "GetItemsInTrack",
+   "docs": [
+    "GetItemsInTrack(trackType, index)               --> {items...}         # Returns a dict of Timeline items on the video or audio track (based on trackType) at specified"
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetMarkers",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetMediaPoolItem",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetName",
+   "docs": [
+    "- TimelineItem.GetName not returning subtitle text content."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetNodeGraph",
+   "docs": [
+    "still works). To continue working with the revised graph, call `GetNodeGraph()` again to get an updated `Graph` object."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetNormalizeAudioModes",
+   "docs": [
+    "- Timeline Audio Normalization - Timeline.GetNormalizeAudioModes, NormalizeAudioLevel."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetOutputBlanking",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetSelectedClips",
+   "docs": [
+    "- Timeline.GetSelectedClips"
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetSetting",
+   "docs": [
+    "Project.GetSetting(settingName)                 --> string             # Returns value of project setting (indicated by settingName, string).",
+    "Project.GetSetting()                            --> {settings}         # Returns a dict of all project settings.",
+    "Timeline.GetSetting(settingName)                --> string             # Returns value of timeline setting (indicated by settingName, string).",
+    "Timeline.GetSetting()                           --> {settings}         # Returns a dict of all timeline settings."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetSettings",
+   "docs": [
+    "This section covers additional notes for the functions `Project.GetSettings()`, `Project.SetSettings()`,",
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "Invoke `Project.GetSettings()` or `Timeline.GetSettings()` to get a snapshot of all settings (keys and values).",
+    "Note that `Timeline.GetSettings()` returns the project settings when the timeline setting `\"useCustomSettings\"` is `'0'`."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetStartFrame",
+   "docs": [],
+   "note": "Timelines usually start at 01:00:00:00 or 00:00:00:00; marker frames and ExportFrame offsets are relative to the start."
+  },
+  {
+   "class": "Timeline",
+   "method": "GetStartTimecode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetTrackCount",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetTrackName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetTrackSubType",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GetVoiceIsolationState",
+   "docs": [
+    "- Timeline.GetVoiceIsolationState(trackIndex)",
+    "- TimelineItem.GetVoiceIsolationState"
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GrabAllStills",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "GrabStill",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "ImportIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertFusionCompositionIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertFusionGeneratorIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertFusionTitleIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertGeneratorIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertOFXGeneratorIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "InsertTitleIntoTimeline",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "MoveItems",
+   "docs": [
+    "- TimelineItem editing - Get/Set LeftOffset, Get/Set RightOffset, Get/Set Position, Timeline.MoveItems."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "NormalizeAudioLevel",
+   "docs": [
+    "- Timeline Audio Normalization - Timeline.GetNormalizeAudioModes, NormalizeAudioLevel."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetClipsLinked",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetCurrentTimecode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetIsEnabled",
+   "docs": [
+    "- Effect Properties - GetInfo, Get/SetIsEnabled, Get/SetIndex (for ordering), GetFusionComp.",
+    "- Timeline actions - Timeline.DeleteGaps, Get/SetIsEnabled, TimelineItem.RippleDeleteSilence({removeSilenceOptions})."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetMarkInOut",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetName",
+   "docs": [
+    "- TimelineItem and MediaPoolItem support for SetName."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetOutputBlanking",
+   "docs": [
+    "- Timeline Output blanking - Timeline.Get/SetOutputBlanking."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetSetting",
+   "docs": [
+    "`Project.SetSetting()` as `Project.SetSetting('superScale', 2, sharpnessValue, noiseReductionValue)`, where sharpnessValue",
+    "Project.SetSetting(settingName, settingValue)   --> Bool               # Sets the project setting (indicated by settingName, string) to the value (settingValue, string).",
+    "Timeline.SetSetting(settingName, settingValue)  --> Bool               # Sets the timeline setting (indicated by settingName, string) to the value (settingValue, string).",
+    "Note that the 4-argument form `SetSetting('superScale', 2, sharpnessValue, noiseReductionValue)` used to select the Super"
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetSettings",
+   "docs": [
+    "This section covers additional notes for the functions `Project.GetSettings()`, `Project.SetSettings()`,",
+    "`Timeline.GetSettings()`, `Timeline.SetSettings()`, `MediaPoolItem.GetClipProperty()` and `MediaPoolItem.SetClipProperty()`.",
+    "Invoke `Project.SetSettings()` or `Timeline.SetSettings()` with a dict of the setting keys to change and their valid values,",
+    "Use `SetSettings({settings})` instead. For single keys: `SetSettings({\"timelineFrameRate\": \"24\"})`."
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetStartTimecode",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetTrackEnable",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "SetTrackLock",
+   "docs": [],
+   "note": "tl:SetTrackLock('video', index, true|false)."
+  },
+  {
+   "class": "Timeline",
+   "method": "SetTrackName",
+   "docs": [],
+   "note": "tl:SetTrackName('video', index, name). Indexes are 1-based."
+  },
+  {
+   "class": "Timeline",
+   "method": "SetVoiceIsolationState",
+   "docs": [
+    "- SetVoiceIsolationState incorrect behavior in some scenarios.",
+    "- Timeline.SetVoiceIsolationState(trackIndex, {VoiceIsolationState})"
+   ],
+   "note": null
+  },
+  {
+   "class": "Timeline",
+   "method": "UpdateMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddEffect",
+   "docs": [
+    "- Clip Effect Actions - resolve.GetEffectsList(video/photo/audio), TimelineItem.AddEffect, DeleteEffects, GetEffects."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddFlag",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddFusionComp",
+   "docs": [
+    "- AddFusionComp sometimes showing incorrect composition."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddMarker",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddTake",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddTransition",
+   "docs": [
+    "- Transition API - TimelineItem.AddTransition."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AddVersion",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AnalyzeAudioLevels",
+   "docs": [
+    "- Audio analysis - TimelineItem.AnalyzeAudioLevels(standard)."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ApplyAutoColor",
+   "docs": [
+    "- Auto color - TimelineItem and PhotoAlbumItem ApplyAutoColor, Get/SetAutoColorEnabled, ClearAutoColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "AssignToColorGroup",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ClearAutoColor",
+   "docs": [
+    "- Auto color - TimelineItem and PhotoAlbumItem ApplyAutoColor, Get/SetAutoColorEnabled, ClearAutoColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ClearClipColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ClearFlags",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "CopyAttributes",
+   "docs": [
+    "- Copy video and audio attributes between clips - CopyAttributes({copyAttributesOptions}) on Edit and Cut pages."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "CopyGrades",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "CreateMagicMask",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteEffects",
+   "docs": [
+    "- Clip Effect Actions - resolve.GetEffectsList(video/photo/audio), TimelineItem.AddEffect, DeleteEffects, GetEffects."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteFusionCompByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteMarkerAtFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteMarkersByColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteTakeByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "DeleteVersionByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ExportFrame",
+   "docs": [
+    "- Export frame - Timeline.ExportFrame, TimelineItem.ExportFrame, MediaPoolItem.ExportFrame({exportFrameOptions}) to file or encoded string."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ExportFusionComp",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ExportLUT",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ExportThumbnails",
+   "docs": [
+    "- Export thumbnails - Timeline.ExportThumbnails, TimelineItem.ExportThumbnails, MediaPoolItem.ExportThumbnails, PhotoAlbum.ExportThumbnails([frames], {exportThumbnailsOptions}) renders images as a labelled grid to file or to encoded string."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "FinalizeTake",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "FlattenMulticam",
+   "docs": [
+    "- Multicam APIs - MediaPool.CreateMulticamClip, TimelineItem.FlattenMulticam, PerformMulticamSmartSwitch, Timeline.AutoAlignClips."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetAutoColorEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetCDL",
+   "docs": [
+    "- Grade inspection - TimelineItem.GetCDL, PhotoAlbumItem.GetCDL, Graph.GetNodeEnabled."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetClipColor",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetClipEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetColorGroup",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetCurrentVersion",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetDuration",
+   "docs": [],
+   "note": "In timeline frames. Divide by the timeline fps (P:GetSetting('timelineFrameRate') or tl:GetSetting('timelineFrameRate')) for seconds."
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetEffects",
+   "docs": [
+    "- Clip Effect Actions - resolve.GetEffectsList(video/photo/audio), TimelineItem.AddEffect, DeleteEffects, GetEffects."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetEnd",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFades",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFlagList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFlags",
+   "docs": [
+    "GetFlags()                                      --> {colors...}        # Returns a dict of flag colors assigned to the item.",
+    "GetFlags()                                      --> {colors...}        # Returns a dict of flag colors assigned to the item."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFusionCompByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFusionCompByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFusionCompCount",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFusionCompNameList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetFusionCompNames",
+   "docs": [
+    "GetFusionCompNames()                            --> {names...}         # Returns a dict of Fusion composition names associated with the timeline item."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetIsColorOutputCacheEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetIsFusionOutputCacheEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetLUT",
+   "docs": [
+    "GetLUT(nodeIndex)                               --> String             # Gets relative LUT path based on the node index provided, 1 <= nodeIndex <= total number of nodes."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetLeftOffset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetLinkedItems",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetMarkerByCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetMarkers",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetMediaPoolItem",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetName",
+   "docs": [
+    "- TimelineItem.GetName not returning subtitle text content."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetNodeGraph",
+   "docs": [
+    "still works). To continue working with the revised graph, call `GetNodeGraph()` again to get an updated `Graph` object."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetNodeLabel",
+   "docs": [
+    "GetNodeLabel(nodeIndex)                         --> string             # Returns the label of the node at nodeIndex."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetNumNodes",
+   "docs": [
+    "GetNumNodes()                                   --> int                # Returns the number of nodes in the current graph for the timeline item"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetOutputBlanking",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetPosition",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetProperties",
+   "docs": [
+    "This section covers additional notes for the functions `TimelineItem.GetProperties()` and `TimelineItem.SetProperties()`.",
+    "This section covers additional notes for `PhotoAlbumItem.GetProperties()` and `PhotoAlbumItem.SetProperties()`.",
+    "Use `GetProperties()` instead, which returns a dict of all supported properties, and index into the result."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetProperty",
+   "docs": [
+    "GetProperty(propertyKey)                        --> float/Bool         # Returns the value of the property 'propertyKey'.",
+    "GetProperty()                                   --> {properties}       # Returns a dict of all supported properties."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetRightOffset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSelectedTakeIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSourceAudioChannelMapping",
+   "docs": [
+    "`timelineItem.GetSourceAudioChannelMapping()`/`SetSourceAudioChannelMapping()`."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSourceEndFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSourceEndTime",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSourceStartFrame",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSourceStartTime",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetSpeed",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetStart",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetStereoConvergenceValues",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetStereoLeftFloatingWindowParams",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetStereoRightFloatingWindowParams",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetTakeByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetTakesCount",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetTrackTypeAndIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetType",
+   "docs": [
+    "- TimelineItem properties - Get/Set Fades, Speed, OutputBlanking, UseTimelineForOutputBlanking and GetType."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetUniqueId",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetVersionNameList",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetVersionNames",
+   "docs": [
+    "GetVersionNames(versionType)                    --> {names...}         # Returns a dict of version names by provided versionType: 0 - local, 1 - remote."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "GetVoiceIsolationState",
+   "docs": [
+    "- Timeline.GetVoiceIsolationState(trackIndex)",
+    "- TimelineItem.GetVoiceIsolationState"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ImportFusionComp",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "LoadBurnInPreset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "LoadFusionCompByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "LoadVersionByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "PerformMulticamSmartSwitch",
+   "docs": [
+    "- Multicam APIs - MediaPool.CreateMulticamClip, TimelineItem.FlattenMulticam, PerformMulticamSmartSwitch, Timeline.AutoAlignClips."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "RegenerateMagicMask",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "RemoveFromColorGroup",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "RenameFusionCompByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "RenameVersionByName",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "ResetAllNodeColors",
+   "docs": [
+    "- TimelineItem.ResetAllNodeColors"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "RippleDeleteSilence",
+   "docs": [
+    "- Timeline actions - Timeline.DeleteGaps, Get/SetIsEnabled, TimelineItem.RippleDeleteSilence({removeSilenceOptions})."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SelectTakeByIndex",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetAutoColorEnabled",
+   "docs": [
+    "- Auto color - TimelineItem and PhotoAlbumItem ApplyAutoColor, Get/SetAutoColorEnabled, ClearAutoColor."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetCDL",
+   "docs": [
+    "- From v16.2 onwards, the `nodeIndex` parameters accepted by `SetLUT()` and `SetCDL()` are 1-based instead of 0-based,"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetClipColor",
+   "docs": [],
+   "note": "Colors: Orange, Apricot, Yellow, Lime, Olive, Green, Teal, Navy, Blue, Purple, Violet, Pink, Tan, Beige, Brown, Chocolate."
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetClipEnabled",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetColorOutputCache",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetFades",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetFusionOutputCache",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetLUT",
+   "docs": [
+    "- From v16.2 onwards, the `nodeIndex` parameters accepted by `SetLUT()` and `SetCDL()` are 1-based instead of 0-based,",
+    "SetLUT(nodeIndex, lutPath)                      --> Bool               # Sets LUT on the node mapping the node index provided, 1 <= nodeIndex <= total number of nodes."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetLeftOffset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetName",
+   "docs": [
+    "- TimelineItem and MediaPoolItem support for SetName."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetOutputBlanking",
+   "docs": [
+    "- Timeline Output blanking - Timeline.Get/SetOutputBlanking."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetPosition",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetProperties",
+   "docs": [
+    "This section covers additional notes for the functions `TimelineItem.GetProperties()` and `TimelineItem.SetProperties()`.",
+    "The properties to change are passed to `TimelineItem.SetProperties()` grouped into a dictionary (for python) or table (for",
+    "This section covers additional notes for `PhotoAlbumItem.GetProperties()` and `PhotoAlbumItem.SetProperties()`.",
+    "Use `SetProperties({properties})` instead. For single keys: `SetProperties({\"ZoomX\": 2.0})`"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetProperty",
+   "docs": [
+    "SetProperty(propertyKey, propertyValue)         --> Bool               # Sets the value of property 'propertyKey' to value 'propertyValue'.",
+    "SetProperty({properties})                       --> Bool               # Sets the values of the properties in the given dict.",
+    "- Transition properties - TimelineItem.Get/SetProperty for TransitionType, TransitionCategory, TransitionDuration and TransitionAlignment."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetRightOffset",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetSourceAudioChannelMapping",
+   "docs": [
+    "`timelineItem.GetSourceAudioChannelMapping()`/`SetSourceAudioChannelMapping()`.",
+    "`SetAudioMapping(audioMapping)` and `SetSourceAudioChannelMapping(audioMapping)` accept audioMapping as a JSON-formatted",
+    "- `SetSourceAudioChannelMapping()` must pass exactly 1 track in 'track_mapping'.",
+    "- Set Audio Mappings - MediaPoolItem.SetAudioMapping, TimelineItem.SetSourceAudioChannelMapping."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetSpeed",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SetVoiceIsolationState",
+   "docs": [
+    "- SetVoiceIsolationState incorrect behavior in some scenarios.",
+    "- Timeline.SetVoiceIsolationState(trackIndex, {VoiceIsolationState})"
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "SmartReframe",
+   "docs": [
+    "- Render and Analysis APIs are non-blocking: TranscribeAudio, AnalyzeForSlate, CreateSubtitlesFromAudio, DetectSceneCuts, SmartReframe, RenderWithQuickExport."
+   ],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "Stabilize",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "UpdateMarkerCustomData",
+   "docs": [],
+   "note": null
+  },
+  {
+   "class": "TimelineItem",
+   "method": "UpdateSidecar",
+   "docs": [],
+   "note": null
+  }
+ ]
+}

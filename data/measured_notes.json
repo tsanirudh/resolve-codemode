@@ -1,0 +1,14 @@
+{
+ "Timeline.ExportFrame": "Measured on 21.2 Free: tl:ExportFrame(frameOffset, {maxDimension=960}) -> {success=true, data=<base64 JPEG>, width, height}. frameOffset is from the timeline start, positional (not inside the table). Lua cannot write files on Free 21.1.2+, so use the returned data. Option quality (1-100) shrinks the JPEG a lot: 640px at quality 40 is ~27 KB vs ~216 KB default.",
+ "Project.ExportCurrentFrameAsStill": "Fails on 21.2 Free (returns false on every page). Use Timeline:ExportFrame instead.",
+ "Timeline.GetItemListInTrack": "Returns transitions as items too; skip items where item:GetMediaPoolItem() is nil if you only want clips.",
+ "Timeline.GetStartFrame": "Timelines usually start at 01:00:00:00 or 00:00:00:00; marker frames and ExportFrame offsets are relative to the start.",
+ "Timeline.AddMarker": "Signature: tl:AddMarker(frameId, color, name, note, duration, customData). frameId is relative to the timeline start. Returns false if a marker already exists on that frame. Colors: Blue, Cyan, Green, Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream.",
+ "TimelineItem.SetClipColor": "Colors: Orange, Apricot, Yellow, Lime, Olive, Green, Teal, Navy, Blue, Purple, Violet, Pink, Tan, Beige, Brown, Chocolate.",
+ "TimelineItem.GetDuration": "In timeline frames. Divide by the timeline fps (P:GetSetting('timelineFrameRate') or tl:GetSetting('timelineFrameRate')) for seconds.",
+ "Timeline.DuplicateTimeline": "tl:DuplicateTimeline(name) returns the copy and makes it current on some versions; set the current timeline explicitly afterwards.",
+ "Timeline.SetTrackName": "tl:SetTrackName('video', index, name). Indexes are 1-based.",
+ "Timeline.SetTrackLock": "tl:SetTrackLock('video', index, true|false).",
+ "MediaPoolItem.GetClipProperty": "Values come back as strings, e.g. 'FPS', 'Frames', 'File Path', 'Duration'.",
+ "Timeline.ExportThumbnails": "Measured on 21.2 Free: tl:ExportThumbnails({frameOffsets}, {maxDimension=1280, quality=50}) -> {success, data=<base64 JPEG>, rows, columns, cellWidth, cellHeight}: one labelled grid, one column. Without maxDimension it is ~6 MB."
+}
