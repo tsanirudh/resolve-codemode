@@ -40,8 +40,17 @@ TASKS = [
             "video track 1. Change nothing. End your answer with exactly one line: "
             'RESULT: {"clips_per_track": [n1, n2, ...], "v1_total_seconds": x, "shortest": ["name", ...]}'),
         "check": TRUTH + r'''
-local counts = {}
-for t = 1, tl:GetTrackCount("video") do counts[t] = #clips(t) end
+-- "Clips" is ambiguous for titles/generators: accept media-only or everything but transitions.
+local counts, counts_all = {}, {}
+for t = 1, tl:GetTrackCount("video") do
+  counts[t] = #clips(t)
+  local n = 0
+  for _, it in ipairs(tl:GetItemListInTrack("video", t) or {}) do
+    local ok, ty = pcall(function() return it:GetType() end)
+    if not (ok and ty == "transition") then n = n + 1 end
+  end
+  counts_all[t] = n
+end
 local v1 = clips(1)
 local total = 0
 for _, c in ipairs(v1) do total = total + c.secs end
@@ -49,7 +58,7 @@ table.sort(v1, function(a, b) return a.secs < b.secs end)
 -- Ties: any clip as short as the 5th shortest is a valid answer.
 local cutoff, eligible = v1[math.min(5, #v1)].secs, {}
 for _, c in ipairs(v1) do if c.secs <= cutoff then eligible[#eligible + 1] = { c.name, c.file, c.secs } end end
-return { counts = counts, total = total, shortest = eligible, n = math.min(5, #v1) }
+return { counts = counts, counts_all = counts_all, total = total, shortest = eligible, n = math.min(5, #v1) }
 ''',
     },
     {

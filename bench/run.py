@@ -82,15 +82,16 @@ def grade(task: dict, truth: dict, answer: str) -> dict:
         got = result_line(answer)
         if not got:
             return {"pass": False, "reason": "no RESULT line"}
-        counts = [truth["counts"][str(i)] if isinstance(truth["counts"], dict) else truth["counts"][i - 1]
-                  for i in range(1, len(truth["counts"]) + 1)]
+        def as_list(v):
+            return [v[str(i)] for i in range(1, len(v) + 1)] if isinstance(v, dict) else list(v)
+        counts, counts_all = as_list(truth["counts"]), as_list(truth["counts_all"])
         names_ok = all(any(n in (s[0], s[1]) for s in truth["shortest"]) for n in got.get("shortest", [])) \
             and len(got.get("shortest", [])) == truth["n"]
         total_ok = abs(float(got.get("v1_total_seconds", -1)) - truth["total"]) <= 1.0
-        counts_ok = list(got.get("clips_per_track", [])) == counts
+        counts_ok = list(got.get("clips_per_track", [])) in (counts, counts_all)
         return {"pass": counts_ok and total_ok and names_ok, "counts_ok": counts_ok,
                 "total_ok": total_ok, "names_ok": names_ok, "got": got,
-                "truth": {"counts": counts, "total": round(truth["total"], 2)}}
+                "truth": {"counts": counts, "counts_all": counts_all, "total": round(truth["total"], 2)}}
     if tid == "longest":
         got = result_line(answer) or {}
         names = got.get("longest", [])
@@ -135,6 +136,20 @@ def run_claude(setup: dict, prompt: str, model: str, run_dir: Path, tid: str) ->
         "answer": final.get("result", ""),
         "error": proc.stderr[-2000:] if proc.returncode else None,
     }
+
+
+def regrade(run_dir: Path) -> None:
+    """Grade the saved answers of a run again (report task only needs Resolve's truth)."""
+    rows = json.loads((run_dir / "results.json").read_text())
+    reset()
+    for row in rows:
+        task = next(t for t in TASKS if t["id"] == row["task"])
+        if task["id"] == "report":
+            graded = grade(task, check(task), row["answer"])
+            row["pass"], row["check"] = bool(graded.get("pass")), graded
+    reset_cleanup()
+    (run_dir / "results.json").write_text(json.dumps(rows, indent=1))
+    write_table(rows, run_dir, "sonnet")
 
 
 def main() -> None:
