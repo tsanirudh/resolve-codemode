@@ -15,6 +15,7 @@ from pathlib import Path
 from resolve_pilot import control
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "resolve_codemode" / "data"
 DOCS = Path("/Applications/DaVinci Resolve.app/Contents/Resources/Developer/Scripting")
 
 # Lua expressions that reach one live object of each class. `nil` when the project has none.
@@ -37,8 +38,8 @@ OBJECTS = {
 
 
 def candidates() -> list[str]:
-    names = set(json.loads((ROOT / "data/candidates_docs.json").read_text()))
-    names |= set((ROOT / "data/candidates_known.txt").read_text().split())
+    names = set(json.loads((DATA / "candidates_docs.json").read_text()))
+    names |= set((DATA / "candidates_known.txt").read_text().split())
     return sorted(n for n in names if re.fullmatch(r"[A-Z][A-Za-z0-9]{3,}", n))
 
 
@@ -86,7 +87,7 @@ def main() -> None:
     print(f"{len(names)} candidates")
     found = probe(names)
     docs = doc_lines()
-    notes = json.loads((ROOT / "data/measured_notes.json").read_text())
+    notes = json.loads((DATA / "measured_notes.json").read_text())
     entries = []
     for cls, methods in sorted(found.items()):
         for m in sorted(methods):
@@ -100,7 +101,7 @@ def main() -> None:
             })
         print(f"{cls:18} {len(methods)}")
     out = {"resolve_version": "21.2.0 Free (probed live)", "entries": entries}
-    (ROOT / "data/api_index.json").write_text(json.dumps(out, indent=1))
+    (DATA / "api_index.json").write_text(json.dumps(out, indent=1))
     print(f"{len(entries)} verified methods -> data/api_index.json")
 
 

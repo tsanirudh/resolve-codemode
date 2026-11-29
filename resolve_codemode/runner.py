@@ -25,6 +25,12 @@ def _long_string(text: str) -> str:
 def _channel() -> str:
     channel = control.choose_channel("auto", studio_supported=False)
     if channel == "manual":
+        # resolve-pilot only picks the Console by itself when it can read Resolve's version,
+        # and it looks in /Applications/DaVinci Resolve/ only; Resolve dragged straight into
+        # /Applications is missed. The Console works either way, so use it when it is usable.
+        from resolve_pilot.bridge import console
+        if console.status().usable:
+            return "console"
         raise RuntimeError(
             "No live connection to Resolve. Is Resolve open, and does Claude Code have "
             "Accessibility permission (System Settings > Privacy & Security > Accessibility)?")

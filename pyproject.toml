@@ -8,11 +8,19 @@ version = "0.1.0"
 description = "Code Mode for DaVinci Resolve: search the API, run one Lua program (dry run first), look, roll back."
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["mcp>=2.0,<3", "pydantic>=2.6", "davinci-resolve-mcp-free"]
+dependencies = [
+    "mcp>=2.0,<3",
+    "pydantic>=2.6",
+    # Not on PyPI; provides the Console channel into Resolve Free.
+    "davinci-resolve-mcp-free[ui] @ git+https://github.com/emircbngl/davinci-resolve-mcp-free",
+]
 
 [project.scripts]
 resolve-codemode = "resolve_codemode.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["resolve_codemode"]
-artifacts = ["resolve_codemode/runtime.lua"]
+artifacts = ["resolve_codemode/runtime.lua", "resolve_codemode/data/*"]
+
+[tool.hatch.metadata]
+allow-direct-references = true

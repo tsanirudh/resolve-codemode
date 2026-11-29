@@ -11,6 +11,8 @@ program** that does the whole job inside Resolve. Works on **Resolve Free 21.2**
 | `look` | Returns frames of the timeline as Resolve renders them, so Claude can check its own edit. |
 | `rollback` | Undoes the last apply. |
 
+![How a task runs](docs/how-it-works.png)
+
 ## Benchmark
 
 5 editing tasks on a copy of a real 11-minute, 4K timeline (64 clips), Claude Sonnet, headless,
@@ -23,6 +25,8 @@ graded by a checker inside Resolve. Tool calling = [davinci-resolve-mcp-free](ht
 | Cost | $0.48 | **$0.26** (47% less) |
 | Wall time | 72 s | 62 s |
 | Tool calls | 13 | 11 |
+
+![Input tokens per task](docs/benchmark.png)
 
 Per-task numbers: [bench/results.md](bench/results.md). One run per task, so treat it as an
 indication, not a law. Most of the token difference is context: 52 tool definitions are sent
@@ -42,12 +46,25 @@ reached for its own `run_lua` escape hatch, i.e. it wrote code anyway.
 
 ## Setup
 
+Needs macOS, DaVinci Resolve (Free or Studio, tested on 21.2 Free), Python 3.11+ and Claude Code.
+
 ```bash
-git clone <this repo> && cd resolve-codemode
-python3 -m venv .venv && .venv/bin/pip install -e ../davinci-resolve-mcp-free -e .
+git clone https://github.com/tsanirudh/resolve-codemode.git && cd resolve-codemode
+python3 -m venv .venv && .venv/bin/pip install -e .
 claude mcp add --scope user resolve-codemode -- "$PWD/.venv/bin/resolve-codemode"
 ```
 
-Needs [davinci-resolve-mcp-free](https://github.com/emircbngl/davinci-resolve-mcp-free) checked out
-next to it, and Accessibility permission for Claude Code. Rebuild the API index for your Resolve
-with `.venv/bin/python scripts/build_index.py`. Tests: `.venv/bin/python -m pytest` (needs `luajit`).
+This pulls in [davinci-resolve-mcp-free](https://github.com/emircbngl/davinci-resolve-mcp-free) from
+GitHub for the Console channel. Then allow Claude Code in **System Settings → Privacy & Security →
+Accessibility** (the entry is a lowercase `claude`) and restart it. Open Resolve with a project and ask
+Claude to do something to your timeline.
+
+- Rebuild the API index for your own Resolve version: `.venv/bin/python scripts/build_index.py`
+- Tests: `.venv/bin/pip install pytest && .venv/bin/python -m pytest` (needs `luajit`)
+- Benchmark: `.venv/bin/python bench/run.py` (needs `claude auth login`; edit `SOURCE` in
+  `bench/run.py` to a timeline in your project)
+
+## Credits
+
+The Console channel comes from [davinci-resolve-mcp-free](https://github.com/emircbngl/davinci-resolve-mcp-free).
+The idea is Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode/). MIT licensed.

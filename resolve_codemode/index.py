@@ -6,7 +6,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__file__).resolve().parent / "data"
 
 # Words people use for things the API names differently.
 SYNONYMS = {
