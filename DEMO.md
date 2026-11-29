@@ -1,6 +1,6 @@
 # Demo video
 
-The 34-second demo (someone types "Make my whole road trip black and white", then "Undo that"; Resolve's viewer on the left, the Claude transcript with every tool call and the Lua it wrote on the right) is made by two scripts:
+The 34-second demo (someone types "Make my whole road trip black and white", then "Undo that"; the whole Resolve window on the left with its viewer and Console highlighted, the Claude transcript with every tool call and the Lua it wrote on the right) is made by two scripts:
 
 ```bash
 .venv/bin/pip install pillow
@@ -13,4 +13,4 @@ runs two `claude -p` messages with only the resolve-codemode tools. It logs when
 tool call happened (`demo/out/events.json`), and `make_video.py` lights up each step at that moment.
 
 Needs: ffmpeg, Screen Recording and Accessibility permission for Claude Code, `claude auth login`.
-Edit `VIEWER` in `make_video.py` to match where Resolve's viewer sits on your screen, and `SOURCE` in `record.py`.
+Edit `RESOLVE`, `VIEWER` and `CONSOLE` in `make_video.py` to match where those windows sit on your screen (keep `RESOLVE` to the Resolve window only, so nothing else on your screen is shown), and `SOURCE` in `record.py`.
