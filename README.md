@@ -1,5 +1,8 @@
 # Resolve Code Mode
 
+Edit video by describing it: "Make my whole road trip black and white", then "Undo that".
+No timeline skills needed.
+
 [Cloudflare's Code Mode](https://blog.cloudflare.com/code-mode/) applied to DaVinci Resolve:
 instead of dozens of single-purpose MCP tools, Claude gets **four tools** and writes **one Lua
 program** that does the whole job inside Resolve. Works on **Resolve Free 21.2** (macOS).

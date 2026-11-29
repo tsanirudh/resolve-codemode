@@ -1,6 +1,6 @@
 # Demo video
 
-The 30-second demo (Resolve on the left, the steps lighting up on the right) is made by two scripts:
+The 34-second demo (someone types "Make my whole road trip black and white", then "Undo that"; Resolve's viewer on the left, what Claude does in plain words on the right) is made by two scripts:
 
 ```bash
 .venv/bin/pip install pillow
@@ -9,10 +9,8 @@ The 30-second demo (Resolve on the left, the steps lighting up on the right) is 
 ```
 
 `record.py` resets a "Demo" copy of the source timeline, starts an ffmpeg screen recording, and
-runs `claude -p` with only the resolve-codemode tools and one prompt: dry run, apply, look, roll
-back. It logs when each tool was called (`demo/out/events.json`), and `make_video.py` lights up
-each step at that moment.
+runs two `claude -p` messages with only the resolve-codemode tools. It logs when each message and
+tool call happened (`demo/out/events.json`), and `make_video.py` lights up each step at that moment.
 
 Needs: ffmpeg, Screen Recording and Accessibility permission for Claude Code, `claude auth login`.
-Edit `CROP` in `make_video.py` to match where Resolve sits on your screen, and the source timeline
-name in `record.py`'s `RESET`.
+Edit `VIEWER` in `make_video.py` to match where Resolve's viewer sits on your screen, and `SOURCE` in `record.py`.

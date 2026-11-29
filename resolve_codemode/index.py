@@ -17,7 +17,8 @@ SYNONYMS = {
     "render": ["render", "job", "preset"], "file": ["path", "clipproperty", "mediapoolitem"],
     "playhead": ["timecode", "currenttimecode"], "speed": ["speed"], "track": ["track"],
     "marker": ["marker"], "markers": ["marker"], "title": ["title", "generator"],
-    "rename": ["set", "name"], "name": ["name"], "lock": ["lock"], "delete": ["delete"], "remove": ["delete"],
+    "black": ["cdl", "saturation"], "white": ["cdl", "saturation"], "monochrome": ["cdl", "saturation"],
+    "saturation": ["cdl", "saturation"], "look": ["cdl", "lut"], "rename": ["set", "name"], "name": ["name"], "lock": ["lock"], "delete": ["delete"], "remove": ["delete"],
 }
 
 
@@ -35,7 +36,7 @@ def entries() -> list[dict]:
         e["note"] = notes.get(f"{e['class']}.{e['method']}") or e.get("note")
         e["_words"] = (set(_words(e["method"])) | set(_words(e["class"]))
                       | {e["class"].lower(), e["method"].lower()})
-        e["_text"] = " ".join(e["docs"]).lower()
+        e["_text"] = (" ".join(e["docs"]) + " " + (e["note"] or "")).lower()
         out.append(e)
     return out
 
@@ -55,10 +56,13 @@ def search(query: str, limit: int = 12) -> list[dict]:
                 score += 3
             elif any(w.startswith(t) for w in e["_words"]) and len(t) > 3:
                 score += 1.5
-            if t in e["_text"]:
+            if e["note"] and t in e["note"].lower():
+                score += 2      # measured notes are the verified, plain-language part
+            elif t in e["_text"]:
                 score += 0.5
-        if e["note"]:
-            score += 0.5 if score else 0
+        if e["note"] and score:
+            # Measured broken on this Resolve: still listed, but below what works.
+            score += -4 if e["note"].lower().startswith("fails") else 0.5
         if score > 0:
             scored.append((score, e))
     scored.sort(key=lambda s: (-s[0], s[1]["class"], s[1]["method"]))

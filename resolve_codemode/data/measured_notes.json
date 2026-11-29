@@ -10,5 +10,6 @@
  "Timeline.SetTrackName": "tl:SetTrackName('video', index, name). Indexes are 1-based.",
  "Timeline.SetTrackLock": "tl:SetTrackLock('video', index, true|false).",
  "MediaPoolItem.GetClipProperty": "Values come back as strings, e.g. 'FPS', 'Frames', 'File Path', 'Duration'.",
- "Timeline.ExportThumbnails": "Measured on 21.2 Free: tl:ExportThumbnails({frameOffsets}, {maxDimension=1280, quality=50}) -> {success, data=<base64 JPEG>, rows, columns, cellWidth, cellHeight}: one labelled grid, one column. Without maxDimension it is ~6 MB."
+ "Timeline.ExportThumbnails": "Measured on 21.2 Free: tl:ExportThumbnails({frameOffsets}, {maxDimension=1280, quality=50}) -> {success, data=<base64 JPEG>, rows, columns, cellWidth, cellHeight}: one labelled grid, one column. Without maxDimension it is ~6 MB.",
+ "TimelineItem.SetCDL": "Measured on 21.2 Free: item:SetCDL({NodeIndex='1', Slope='1 1 1', Offset='0 0 0', Power='1 1 1', Saturation='0'}) returns true and grades the clip (Saturation '0' = black and white). All values are strings. Works from the Edit page; the viewer shows it at once."
 }
