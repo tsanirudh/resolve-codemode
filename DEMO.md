@@ -1,53 +1,18 @@
-# Demo recording script (about 2 minutes)
+# Demo video
 
-## Before you hit record
+The 30-second demo (Resolve on the left, the steps lighting up on the right) is made by two scripts:
 
-1. Resolve: open **Austria grossglockner**, Edit page, timeline **"Demo"** (a copy of v6
-   that Claude makes for you — ask it in step 0). Zoom the timeline out so all of V1 is visible.
-2. Claude desktop app: a **new** Code session (so it loads the `resolve-codemode` tools).
-3. Arrange the windows side by side: Claude on the left, Resolve on the right.
-4. Record with **Cmd+Shift+5 → Record Selected Portion**, covering both windows.
+```bash
+.venv/bin/pip install pillow
+.venv/bin/python demo/record.py       # Resolve to the front, screen recording, headless Claude does the task
+.venv/bin/python demo/make_video.py   # crops Resolve, adds the step panel and end card -> demo/out/codemode-demo.mp4
+```
 
-Step 0 (before recording), paste in Claude:
+`record.py` resets a "Demo" copy of the source timeline, starts an ffmpeg screen recording, and
+runs `claude -p` with only the resolve-codemode tools and one prompt: dry run, apply, look, roll
+back. It logs when each tool was called (`demo/out/events.json`), and `make_video.py` lights up
+each step at that moment.
 
-> Using resolve-codemode: duplicate the timeline "Pfarrwerfen to Grossglockner v6" as "Demo" and make it current. Apply directly, no snapshot.
-
-## Recording
-
-**Shot 1: the ask (show the prompt being typed)**
-
-> Color every clip on video track 1 by length: under 5 s Orange, 5 to 10 s Green, over 10 s Blue. Then put a red marker on the 3 longest shots, named with their length. Show me the dry run first.
-
-What viewers see: Claude calls `search_api` once or twice, then `execute` in **dry run**. The
-result lists every change it *would* make, and Resolve doesn't change. Pause on that list for a second.
-
-**Shot 2: apply**
-
-> Looks good, apply it.
-
-What viewers see: one `execute(mode="apply")` call, and the whole V1 track changes colour at
-once in Resolve, with three red markers. Point out that it was one call and about 2 seconds.
-
-**Shot 3: Claude checks its own work**
-
-> Show me the frames at the three markers.
-
-What viewers see: `look` returns three frames from the timeline (the drive and the snowy pass).
-
-**Shot 4: undo**
-
-> Roll it back.
-
-What viewers see: `rollback`, and the colours and markers disappear. The edited version is kept
-in the timeline list under a new name.
-
-## After recording
-
-Ask Claude to delete the "Demo" timelines. Trim the clip and add the captions below.
-
-## Caption ideas
-
-- "52 tools → 4 tools"
-- "Dry run against the real project: nothing changes until you say so"
-- "One program, one round trip"
-- "Automatic snapshot + rollback"
+Needs: ffmpeg, Screen Recording and Accessibility permission for Claude Code, `claude auth login`.
+Edit `CROP` in `make_video.py` to match where Resolve sits on your screen, and the source timeline
+name in `record.py`'s `RESET`.
