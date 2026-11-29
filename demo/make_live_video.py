@@ -14,6 +14,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
@@ -200,6 +201,29 @@ def main() -> None:
     run(["agg", "--font-size", "16", "--theme", "monokai", "--idle-time-limit", "600", "--fps-cap", "30",
          str(OUT / "live_claude.cast"), str(gif)])
     claude_len = min(end_content, duration - offset)
+
+    if "--clean" in sys.argv:
+        # Just the two real recordings side by side, in sync: no labels, boxes or cards.
+        tw = 800
+        th = round(1008 * tw / 944) // 2 * 2
+        rw = W - tw - 72
+        rh = round(RESOLVE[3] * rw / RESOLVE[2]) // 2 * 2
+        tx, ty, rx, ry = 24, (H - th) // 2, tw + 48, (H - rh) // 2
+        x, y, cw, ch = RESOLVE
+        chain = [
+            f"[0:v]crop={cw}:{ch}:{x}:{y},scale={rw}:{rh},tpad=stop_mode=clone:stop_duration={HOLD}[res]",
+            f"[1:v]trim=0:{claude_len:.2f},setpts=PTS-STARTPTS,scale={tw}:{th},"
+            f"tpad=start_mode=clone:start_duration={offset:.2f}:stop_mode=clone:stop_duration=600[cl]",
+            f"color=c=0x0d0e10:s={W}x{H}:r=30:d={duration + HOLD:.2f}[bg]",
+            f"[bg][res]overlay={rx}:{ry}[a]",
+            f"[a][cl]overlay={tx}:{ty}:shortest=1[out]",
+        ]
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(OUT / "live_screen.mp4"),
+             "-i", str(gif), "-filter_complex", ";".join(chain), "-map", "[out]",
+             "-t", f"{duration + HOLD:.2f}", "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+             "-crf", "18", "-movflags", "+faststart", str(OUT / "codemode-live-clean.mp4")])
+        print("clean:", OUT / "codemode-live-clean.mp4", round(duration + HOLD, 1), "s")
+        return
 
     rows = signals()
     bw = [t for t, sat, _ in rows if sat < 20]
